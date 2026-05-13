@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Manager | Kanupriya Jagwani</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="branding">
+                <h1>Smart Task Manager</h1>
+                <p>By: Kanupriya Jagwani</p>
+            </div>
+            <div class="controls">
+                <button id="theme-toggle" onclick="toggleTheme()">🌙 Mode</button>
+                <div class="input-group">
+                    <input type="text" id="taskInput" placeholder="Enter task name...">
+                    <select id="priorityInput">
+                        <option value="low">Low</option>
+                        <option value="med">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                    <button class="btn-add" onclick="createTask()">+ Create</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="utility-bar">
+        <div class="search-container">
+            <input type="text" id="searchBar" onkeyup="filterTasks()" placeholder="Search tasks...">
+        </div>
+        <div class="progress-container">
+            <div class="progress-info">
+                <span>Task Completion</span>
+                <span id="progress-percent">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div id="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <main class="board">
+        <section class="column" id="todo" ondrop="drop(event)" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+            <h2>To Do</h2>
+            <div class="card-list" id="list-todo"></div>
+        </section>
+
+        <section class="column" id="inprogress" ondrop="drop(event)" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+            <h2>In Progress</h2>
+            <div class="card-list" id="list-inprogress"></div>
+        </section>
+
+        <section class="column" id="done" ondrop="drop(event)" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+            <div class="column-header">
+                <h2>Completed</h2>
+                <button class="btn-clear" onclick="clearCompleted()">Clear</button>
+            </div>
+            <div class="card-list" id="list-done"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

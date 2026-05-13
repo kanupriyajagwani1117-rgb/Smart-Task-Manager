@@ -1,0 +1,114 @@
+:root {
+    --bg: #0f172a;
+    --column-bg: rgba(30, 41, 59, 0.7);
+    --card-bg: #1e293b;
+    --primary: #6366f1;
+    --accent-yellow: #eab308;
+    --accent-green: #22c55e;
+    --accent-red: #ef4444;
+    --text-main: #f8fafc;
+    --text-dim: #94a3b8;
+}
+
+body.light-mode {
+    --bg: #f1f5f9;
+    --column-bg: #e2e8f0;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-dim: #64748b;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    margin: 0;
+    transition: background 0.3s ease;
+}
+
+header {
+    background: #111827;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #334155;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.branding h1 { margin: 0; font-size: 1.5rem; }
+.branding p { margin: 5px 0 0 0; color: var(--text-dim); font-size: 0.8rem; }
+
+.controls { display: flex; align-items: center; gap: 15px; }
+.input-group { display: flex; gap: 8px; }
+
+input, select, .btn-add, #theme-toggle {
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: white;
+}
+
+#theme-toggle { cursor: pointer; background: #334155; }
+.btn-add { background: var(--primary); border: none; cursor: pointer; font-weight: 600; }
+
+.utility-bar {
+    max-width: 1200px;
+    margin: 1.5rem auto 0;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+}
+
+.search-container { flex: 1; }
+#searchBar { width: 100%; max-width: 350px; border-color: var(--primary); }
+
+.progress-container { flex: 1; max-width: 400px; }
+.progress-info { display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 5px; color: var(--text-dim); }
+.progress-bar-bg { background: #1e293b; height: 8px; border-radius: 10px; overflow: hidden; border: 1px solid #334155; }
+#progress-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent-green)); transition: width 0.4s ease; }
+
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; padding: 2rem; }
+.column { background: var(--column-bg); border-radius: 12px; padding: 1rem; min-height: 60vh; border: 2px solid transparent; transition: 0.2s; }
+.column.drag-over { background: rgba(99, 102, 241, 0.1); border: 2px dashed var(--primary); }
+
+.column-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.column h2 { font-size: 0.85rem; text-transform: uppercase; color: var(--text-dim); margin: 0; }
+.btn-clear { background: transparent; border: none; color: var(--accent-red); cursor: pointer; font-size: 0.75rem; }
+
+.card {
+    background: var(--card-bg);
+    padding: 1.2rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    cursor: grab;
+    border-left: 5px solid var(--primary);
+    transition: transform 0.1s;
+}
+.card:active { cursor: grabbing; transform: scale(0.98); }
+
+.priority-tag { font-size: 0.6rem; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; font-weight: bold; display: inline-block; margin-bottom: 8px; }
+.p-high { background: var(--accent-red); color: white; }
+.p-med { background: var(--accent-yellow); color: black; }
+.p-low { background: var(--accent-green); color: white; }
+
+.card h3 { font-size: 1rem; margin: 0 0 1rem 0; cursor: pointer; }
+.edit-input { width: 100%; background: #0f172a; color: white; border: 1px solid var(--primary); border-radius: 4px; padding: 5px; }
+
+.card-footer { display: flex; justify-content: space-between; align-items: center; }
+.btn-move, .btn-delete { padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 0.7rem; font-weight: 600; }
+.btn-move { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+.btn-delete { background: transparent; border: 1px solid var(--accent-red); color: var(--accent-red); }
+
+.card.inprogress { border-left-color: var(--accent-yellow); }
+.card.done { border-left-color: var(--accent-green); }
